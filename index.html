@@ -188,7 +188,7 @@ function settle(p,back){const w=wid(p),h=hei(p);
  if(p.y+h/2<TY-.1){const gx=Math.round(p.x-GX),gy=Math.round(p.y);if(fits(p,gx,gy)){p.x=GX+gx;p.y=gy;p.placed=true;return true}
   if(back){p.x=back.px;p.y=back.py;p.placed=back.pl}else return false;
  }else{p.x=Math.max(0,Math.min(GW-w,p.x));p.y=Math.max(TY+.1,Math.min(GH-h-.1,p.y));p.placed=false}return true}
-function up(e,p){if(!drag||drag.p!==p)return;const d=drag;drag=null;settle(p,d);renderP(p);p.el.classList.add('pop');setTimeout(()=>p.el.classList.remove('pop'),350);if(p.placed)popSnd()}
+function up(e,p){if(!drag||drag.p!==p)return;const d=drag;drag=null;settle(p,d);renderP(p);p.el.classList.add('pop');setTimeout(()=>p.el.classList.remove('pop'),350);if(p.placed){popSnd();if(!d.pl){const c=S.pieces.filter(q=>q.placed).length;say(W[c])}}}
 // ---- check
 function matches(all,target){if(all.length!==target.length)return false;if(new Set(all.map(key)).size!==all.length)return false;
  const mx=Math.min(...all.map(c=>c[0])),my=Math.min(...all.map(c=>c[1])),tx=Math.min(...target.map(c=>c[0])),ty=Math.min(...target.map(c=>c[1]));
